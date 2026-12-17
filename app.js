@@ -1,4 +1,7 @@
 
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
 const canvas = $("#artCanvas");
 const ctx = canvas.getContext("2d");
 const photoInput = $("#photoInput");
