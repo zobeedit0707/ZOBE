@@ -1,205 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ZOBÉ — Your style. Your rules. A world of fashion, beauty and self-expression.">
-  <meta name="theme-color" content="#21060D">
-  <title>ZOBÉ — Your Style. Your Rules.</title>
-  <style>
-    :root {
-      --cherry: #650D25;
-      --black-cherry: #21060D;
-      --cream: #F6E8E7;
-      --dusty: #D8A0AD;
-      --chrome: #BFC0C5;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--cream);
-      background: var(--black-cherry);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-    a { color: inherit; }
-    .topline {
-      padding: 12px 20px;
-      text-align: center;
-      letter-spacing: .22em;
-      font: 10px/1.5 Arial, sans-serif;
-      color: var(--dusty);
-      border-bottom: 1px solid rgba(246,232,231,.15);
-    }
-    header {
-      min-height: 78vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 70px 22px;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 18% 20%, rgba(101,13,37,.75), transparent 42%),
-        radial-gradient(ellipse at 85% 80%, rgba(216,160,173,.15), transparent 38%),
-        linear-gradient(135deg, #21060D, #3a0718 55%, #21060D);
-    }
-    header::before, header::after {
-      content: "✦";
-      position: absolute;
-      color: var(--dusty);
-      font-size: 34px;
-      opacity: .75;
-    }
-    header::before { top: 18%; left: 12%; }
-    header::after { bottom: 17%; right: 13%; }
-    .hero { max-width: 760px; position: relative; z-index: 1; }
-    .eyebrow {
-      font: 11px/1.5 Arial, sans-serif;
-      letter-spacing: .35em;
-      color: var(--dusty);
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 18px 0 8px;
-      font-size: clamp(76px, 17vw, 150px);
-      line-height: .9;
-      letter-spacing: -.07em;
-      font-weight: 400;
-      color: var(--cream);
-      text-shadow: 0 5px 35px rgba(216,160,173,.16);
-    }
-    .tagline {
-      margin: 25px 0 12px;
-      font-size: clamp(18px, 3vw, 25px);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .intro {
-      max-width: 520px;
-      margin: 0 auto;
-      color: #e7cdd1;
-      font: 14px/1.9 Arial, sans-serif;
-    }
-    .button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 14px 23px;
-      border: 1px solid var(--dusty);
-      border-radius: 999px;
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font: 10px Arial, sans-serif;
-      transition: .2s ease;
-    }
-    .button:hover { background: var(--cream); color: var(--black-cherry); }
-    section { padding: 76px 22px; }
-    .section-inner { max-width: 980px; margin: auto; }
-    .section-label {
-      color: var(--dusty);
-      text-transform: uppercase;
-      letter-spacing: .28em;
-      font: 10px Arial, sans-serif;
-    }
-    h2 {
-      font-size: clamp(34px, 7vw, 58px);
-      font-weight: 400;
-      margin: 14px 0 18px;
-    }
-    .about p, .coming p {
-      max-width: 650px;
-      color: #e7cdd1;
-      font: 15px/1.9 Arial, sans-serif;
-    }
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 34px;
-    }
-    .tile {
-      min-height: 180px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: end;
-      background: linear-gradient(145deg, #8b1d3b, #3b091a 75%);
-      border: 1px solid rgba(246,232,231,.13);
-    }
-    .tile:nth-child(2) { background: linear-gradient(145deg, #d8a0ad, #650d25); color: #21060D; }
-    .tile:nth-child(3) { background: linear-gradient(145deg, #5a172b, #151014); }
-    .tile strong { font-size: 25px; font-weight: 400; }
-    .tile span {
-      margin-top: 8px;
-      font: 10px Arial, sans-serif;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    .coming {
-      text-align: center;
-      background: var(--cream);
-      color: var(--black-cherry);
-    }
-    .coming .section-label { color: var(--cherry); }
-    .coming p { margin: 0 auto; color: #5b3941; }
-    .coming .button { color: var(--black-cherry); border-color: var(--cherry); }
-    .coming .button:hover { background: var(--cherry); color: var(--cream); }
-    footer {
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--dusty);
-      font: 10px/1.8 Arial, sans-serif;
-      letter-spacing: .12em;
-    }
-    @media (max-width: 620px) {
-      header { min-height: 72vh; }
-      .tiles { grid-template-columns: 1fr; }
-      .tile { min-height: 130px; }
-      section { padding: 58px 22px; }
-    }
-  </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8e9e8">
+  <title>ZOBÉ — Your Creative Dressing Room</title>
+  <meta name="description" content="A playful, editorial photo and personal styling studio by ZOBÉ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline">FASHION ✦ BEAUTY ✦ SELF-EXPRESSION</div>
-
-  <header>
-    <div class="hero">
-      <div class="eyebrow">Welcome to the Cherry Bomb era</div>
-      <h1>ZOBÉ</h1>
-      <div class="tagline">Your style. Your rules.</div>
-      <p class="intro">A little corner of the internet for bold taste, personal style and all things fashion and beauty.</p>
-      <a class="button" href="#discover">Explore the ZOBÉ world</a>
+<header class="topbar">
+  <a class="wordmark" href="#" aria-label="ZOBÉ home">ZOBÉ<span>®</span></a>
+  <div class="top-note">YOUR LITTLE WORLD OF CREATIVE EXPRESSION <i>✳</i></div>
+  <button class="pill-btn" id="uploadTop">＋ Add photo</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> THE CREATIVE STUDIO</div>
+      <h1>Your face.<br><em>Your fantasy.</em></h1>
+      <p>Play with your style, turn moments into art, and make your imagination look like you.</p>
+      <button class="primary-btn" id="startBtn">Enter the studio <b>↗</b></button>
+      <div class="hero-foot">MADE TO PLAY. DESIGNED TO FEEL LIKE YOU. <span>♥</span></div>
     </div>
-  </header>
+    <div class="hero-art">
+      <div class="hero-photo"><div class="photo-placeholder">YOUR<br>CREATIVE<br>ERA <span>✳</span></div></div>
+      <div class="sticker sticker-one">cherry<br>on top! <b>🍒</b></div>
+      <div class="sticker sticker-two">MAKE<br>IT YOU ✧</div>
+      <div class="scribble">♡</div>
+    </div>
+  </section>
 
-  <main>
-    <section class="about" id="discover">
-      <div class="section-inner">
-        <div class="section-label">The mood · The mindset · The movement</div>
-        <h2>Style is yours to make.</h2>
-        <p>ZOBÉ is a growing fashion and beauty universe made for curious minds and expressive individuals. Discover inspiration, experiment with your aesthetic and make your style your own.</p>
-        <div class="tiles">
-          <div class="tile"><strong>Fashion</strong><span>Find your look</span></div>
-          <div class="tile"><strong>Beauty</strong><span>Make it yours</span></div>
-          <div class="tile"><strong>Personal style</strong><span>Break the rules</span></div>
+  <section class="studio" id="studio">
+    <div class="section-head"><div><div class="eyebrow">PICK YOUR PLAYGROUND</div><h2>The ZOBÉ edit menu</h2></div><span class="hand-note">a little bit of everything <b>↙</b></span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-panel="dress">♡ Dressing Room</button>
+      <button class="tab" data-panel="spiral">◎ Spiral Studio</button>
+      <button class="tab" data-panel="doodle">✳ Doodle Club</button>
+      <button class="tab" data-panel="abstract">✴ Abstract Lab</button>
+      <button class="tab" data-panel="diary">▤ Pink Diary</button>
+    </div>
+    <div class="workspace">
+      <aside class="tools">
+        <div class="upload-card" id="dropZone">
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <div class="upload-icon">↑</div><b>Bring your photo</b><small>Drop an image here or browse files</small>
+          <button class="text-btn" id="browseBtn">Choose a photo</button>
         </div>
-      </div>
-    </section>
-
-    <section class="coming">
-      <div class="section-inner">
-        <div class="section-label">Product 001 · In the making</div>
-        <h2>ZOBÉ STYLE FILE</h2>
-        <p>Your future personal space for style inspiration, wardrobe ideas and outfit planning. We're building the first chapter — stay tuned.</p>
-        <a class="button" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to the top</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    ZOBÉ · CHERRY CODED · YOUR STYLE. YOUR RULES.<br>
-    © <span id="year">2026</span> ZOBÉ. A brand in progress.
-  </footer>
-</body>
-</html>
+        <div class="tool-panel active" id="panel-dress">
+          <div class="tool-title">THE DRESSING ROOM <span>01</span></div>
+          <label>YOUR STYLE IDEA</label>
+          <textarea id="stylePrompt" placeholder="A cherry-red satin dress, glossy lips, soft blush, silver heels..."></textarea>
+          <label>WHAT ARE WE STYLING?</label>
+          <div class="choice-grid" id="styleTypes">
+            <button class="choice selected">Full look</button><button class="choice">Makeup</button><button class="choice">Outfit</button><button class="choice">Shoes</button><button class="choice">Hair</button><button class="choice">Accessories</button>
+          </div>
+          <label>YOUR AESTHETIC</label>
+          <select id="aesthetic"><option>Cherry Bomb</option><option>Rhode Minimal</option><option>Coquette</option><option>Seoul Girl</option><option>Y2K Princess</option><option>Old Money</option><option>Make my own</option></select>
+          <button class="primary-btn wide" id="makeLook">Create my look ↗</button>
+          <p class="micro">Style concept builder. Connect an AI virtual try-on service to render realistic changes to your photograph.</p>
+        </div>
+        <div class="tool-panel" id="panel-spiral">
+          <div class="tool-title">SPIRAL STUDIO <span>02</span></div><label>SPIRAL COLOUR</label>
+          <div class="swatches"><button data-color="#b51f43" style="background:#b51f43"></button><button data-color="#f4a6b8" style="background:#f4a6b8"></button><button data-color="#231c28" style="background:#231c28"></button><button data-color="#e7c78c" style="background:#e7c78c"></button><button data-color="#ffffff" style="background:#fff"></button></div>
+          <label>INTENSITY <output id="spiralOut">55</output></label><input type="range" id="spiralRange" min="10" max="100" value="55">
+          <button class="primary-btn wide" id="spiralApply">Apply spiral ↗</button>
+        </div>
+        <div class="tool-panel" id="panel-doodle">
+          <div class="tool-title">DOODLE CLUB <span>03</span></div><label>DOODLE STAMPS</label>
+          <div class="stamp-grid"><button>♡</button><button>✳</button><button>☆</button><button>୨୧</button><button>🍒</button><button>✧</button><button>↗</button><button>〰</button></div>
+          <label>INK COLOUR</label><div class="swatches"><button data-ink="#ffffff" style="background:white"></button><button data-ink="#c1264b" style="background:#c1264b"></button><button data-ink="#f3a5b9" style="background:#f3a5b9"></button><button data-ink="#2c2430" style="background:#2c2430"></button></div>
+          <label>BRUSH SIZE <output id="brushOut">5</output></label><input id="brushRange" type="range" min="1" max="24" value="5">
+          <button class="secondary-btn wide" id="clearDoodles">Clear doodles</button>
+          <p class="micro">Choose a stamp, then tap your photo to place it. Drag on the photo to draw.</p>
+        </div>
+        <div class="tool-panel" id="panel-abstract">
+          <div class="tool-title">ABSTRACT LAB <span>04</span></div><label>CHOOSE YOUR EFFECT</label>
+          <select id="abstractEffect"><option value="none">Original</option><option value="contrast(1.35) saturate(1.8)">Colour explosion</option><option value="grayscale(1) contrast(1.3)">Monochrome</option><option value="hue-rotate(55deg) saturate(1.7)">Dream shift</option><option value="sepia(.55) saturate(1.4)">Vintage art</option><option value="blur(1.5px) saturate(1.6)">Dream blur</option><option value="invert(.85) hue-rotate(150deg)">Negative fantasy</option></select>
+          <button class="primary-btn wide" id="abstractApply">Apply effect ↗</button>
+        </div>
+        <div class="tool-panel" id="panel-diary">
+          <div class="tool-title">PINK DIARY <span>05</span></div><label>YOUR DIARY NOTE</label><textarea id="diaryText" placeholder="little things lately..."></textarea>
+          <label>PAGE MOOD</label><select id="diaryMood"><option>Cherry pink</option><option>Soft cream</option><option>Midnight blue</option></select>
+          <button class="primary-btn wide" id="addNote">Add note to canvas ↗</button>
+          <p class="micro">Build a scrapbook page with your photo and handwritten-style notes.</p>
+        </div>
+      </aside>
+      <section class="canvas-area">
+        <div class="canvas-top"><span>YOUR CANVAS <i>✳</i></span><div><button id="resetBtn">Reset</button><button id="downloadBtn">↓ Download PNG</button></div></div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="empty-state" id="emptyState"><div class="empty-cherry">🍒</div><h3>Your canvas is waiting</h3><p>Upload a photograph to start creating your next favourite version.</p><button class="secondary-btn" id="emptyBrowse">Choose a photo</button></div>
+          <canvas id="artCanvas" width="900" height="1100" aria-label="Photo editing canvas"></canvas>
+          <div class="canvas-overlay" id="canvasOverlay"></div>
+        </div>
+        <div class="canvas-bottom"><span>✦ YOUR IMAGE STAYS IN THIS BROWSER</span><span>DESIGNED WITH LOVE BY ZOBÉ</span></div>
+      </section>
+    </div>
+  </section>
+  <section class="lookbook">
+    <div><div class="eyebrow">SAVE YOUR LITTLE MASTERPIECES</div><h2>Make it a <em>lookbook.</em></h2><p>Collect your favourite edits, try new moods, and build a visual diary that feels entirely yours.</p></div>
+    <div class="lookbook-card"><span>THE ZOBÉ ARCHIVE</span><b>your<br>next era<br>starts here.</b><i>🍒</i></div>
+  </section>
+</main>
+<footer><a class="wordmark" href="#">ZOBÉ<span>®</span></a><span>TURN YOUR MOMENTS INTO ART.</span><span>© 2026 ZOBÉ STUDIO</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
