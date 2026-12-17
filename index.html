@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZOBÉ — Your style. Your rules. A world of fashion, beauty and self-expression.">
+  <meta name="theme-color" content="#21060D">
+  <title>ZOBÉ — Your Style. Your Rules.</title>
+  <style>
+    :root {
+      --cherry: #650D25;
+      --black-cherry: #21060D;
+      --cream: #F6E8E7;
+      --dusty: #D8A0AD;
+      --chrome: #BFC0C5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background: var(--black-cherry);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    a { color: inherit; }
+    .topline {
+      padding: 12px 20px;
+      text-align: center;
+      letter-spacing: .22em;
+      font: 10px/1.5 Arial, sans-serif;
+      color: var(--dusty);
+      border-bottom: 1px solid rgba(246,232,231,.15);
+    }
+    header {
+      min-height: 78vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 70px 22px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 20%, rgba(101,13,37,.75), transparent 42%),
+        radial-gradient(ellipse at 85% 80%, rgba(216,160,173,.15), transparent 38%),
+        linear-gradient(135deg, #21060D, #3a0718 55%, #21060D);
+    }
+    header::before, header::after {
+      content: "✦";
+      position: absolute;
+      color: var(--dusty);
+      font-size: 34px;
+      opacity: .75;
+    }
+    header::before { top: 18%; left: 12%; }
+    header::after { bottom: 17%; right: 13%; }
+    .hero { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow {
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .35em;
+      color: var(--dusty);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(76px, 17vw, 150px);
+      line-height: .9;
+      letter-spacing: -.07em;
+      font-weight: 400;
+      color: var(--cream);
+      text-shadow: 0 5px 35px rgba(216,160,173,.16);
+    }
+    .tagline {
+      margin: 25px 0 12px;
+      font-size: clamp(18px, 3vw, 25px);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .intro {
+      max-width: 520px;
+      margin: 0 auto;
+      color: #e7cdd1;
+      font: 14px/1.9 Arial, sans-serif;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 23px;
+      border: 1px solid var(--dusty);
+      border-radius: 999px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font: 10px Arial, sans-serif;
+      transition: .2s ease;
+    }
+    .button:hover { background: var(--cream); color: var(--black-cherry); }
+    section { padding: 76px 22px; }
+    .section-inner { max-width: 980px; margin: auto; }
+    .section-label {
+      color: var(--dusty);
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font: 10px Arial, sans-serif;
+    }
+    h2 {
+      font-size: clamp(34px, 7vw, 58px);
+      font-weight: 400;
+      margin: 14px 0 18px;
+    }
+    .about p, .coming p {
+      max-width: 650px;
+      color: #e7cdd1;
+      font: 15px/1.9 Arial, sans-serif;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .tile {
+      min-height: 180px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      background: linear-gradient(145deg, #8b1d3b, #3b091a 75%);
+      border: 1px solid rgba(246,232,231,.13);
+    }
+    .tile:nth-child(2) { background: linear-gradient(145deg, #d8a0ad, #650d25); color: #21060D; }
+    .tile:nth-child(3) { background: linear-gradient(145deg, #5a172b, #151014); }
+    .tile strong { font-size: 25px; font-weight: 400; }
+    .tile span {
+      margin-top: 8px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .coming {
+      text-align: center;
+      background: var(--cream);
+      color: var(--black-cherry);
+    }
+    .coming .section-label { color: var(--cherry); }
+    .coming p { margin: 0 auto; color: #5b3941; }
+    .coming .button { color: var(--black-cherry); border-color: var(--cherry); }
+    .coming .button:hover { background: var(--cherry); color: var(--cream); }
+    footer {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--dusty);
+      font: 10px/1.8 Arial, sans-serif;
+      letter-spacing: .12em;
+    }
+    @media (max-width: 620px) {
+      header { min-height: 72vh; }
+      .tiles { grid-template-columns: 1fr; }
+      .tile { min-height: 130px; }
+      section { padding: 58px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">FASHION ✦ BEAUTY ✦ SELF-EXPRESSION</div>
+
+  <header>
+    <div class="hero">
+      <div class="eyebrow">Welcome to the Cherry Bomb era</div>
+      <h1>ZOBÉ</h1>
+      <div class="tagline">Your style. Your rules.</div>
+      <p class="intro">A little corner of the internet for bold taste, personal style and all things fashion and beauty.</p>
+      <a class="button" href="#discover">Explore the ZOBÉ world</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="about" id="discover">
+      <div class="section-inner">
+        <div class="section-label">The mood · The mindset · The movement</div>
+        <h2>Style is yours to make.</h2>
+        <p>ZOBÉ is a growing fashion and beauty universe made for curious minds and expressive individuals. Discover inspiration, experiment with your aesthetic and make your style your own.</p>
+        <div class="tiles">
+          <div class="tile"><strong>Fashion</strong><span>Find your look</span></div>
+          <div class="tile"><strong>Beauty</strong><span>Make it yours</span></div>
+          <div class="tile"><strong>Personal style</strong><span>Break the rules</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="coming">
+      <div class="section-inner">
+        <div class="section-label">Product 001 · In the making</div>
+        <h2>ZOBÉ STYLE FILE</h2>
+        <p>Your future personal space for style inspiration, wardrobe ideas and outfit planning. We're building the first chapter — stay tuned.</p>
+        <a class="button" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to the top</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ZOBÉ · CHERRY CODED · YOUR STYLE. YOUR RULES.<br>
+    © <span id="year">2026</span> ZOBÉ. A brand in progress.
+  </footer>
+</body>
+</html>
