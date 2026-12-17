@@ -1,9 +1,13 @@
 
+// ============================================
+// ZOBÉ CREATIVE STUDIO — MAIN JAVASCRIPT
+// ============================================
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 const canvas = $("#artCanvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas?.getContext("2d");
 const photoInput = $("#photoInput");
 const empty = $("#emptyState");
 const wrap = $("#canvasWrap");
@@ -20,41 +24,52 @@ let spiralColor = "#b51f43";
 let gapColor = "#f5dadd";
 let selectedType = "Full look";
 
+// ============================================
+// NOTIFICATIONS
+// ============================================
+
 function say(msg) {
+  if (!toast) return;
   toast.textContent = msg;
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+// ============================================
+// PHOTO UPLOAD
+// ============================================
+
 function openPicker() {
-  photoInput.click();
+  photoInput?.click();
 }
 
-$("#uploadTop").onclick =
-$("#browseBtn").onclick =
-$("#emptyBrowse").onclick = openPicker;
+["#uploadTop", "#browseBtn", "#emptyBrowse"].forEach(id => {
+  const el = $(id);
+  if (el) el.onclick = openPicker;
+});
 
-$("#startBtn").onclick = () => {
-  $("#studio").scrollIntoView({ behavior: "smooth" });
-};
+$("#startBtn")?.addEventListener("click", () => {
+  $("#studio")?.scrollIntoView({ behavior: "smooth" });
+});
 
-$("#dropZone").addEventListener("click", e => {
+$("#dropZone")?.addEventListener("click", e => {
   if (e.target.id !== "browseBtn") openPicker();
 });
 
-$("#dropZone").addEventListener("dragover", e => {
+$("#dropZone")?.addEventListener("dragover", e => {
   e.preventDefault();
-  $("#dropZone").style.background = "#f6e5e6";
 });
 
-$("#dropZone").addEventListener("drop", e => {
+$("#dropZone")?.addEventListener("drop", e => {
   e.preventDefault();
   if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
 });
 
-photoInput.onchange = e => {
-  if (e.target.files[0]) loadFile(e.target.files[0]);
-};
+if (photoInput) {
+  photoInput.onchange = e => {
+    if (e.target.files[0]) loadFile(e.target.files[0]);
+  };
+}
 
 function loadFile(file) {
   if (!file.type.startsWith("image/")) {
@@ -64,9 +79,11 @@ function loadFile(file) {
   const reader = new FileReader();
 
   reader.onload = () => {
-    image = new Image();
+    const newImage = new Image();
 
-    image.onload = () => {
+    newImage.onload = () => {
+      image = newImage;
+
       const scale = Math.min(
         900 / image.width,
         1100 / image.height,
@@ -84,99 +101,121 @@ function loadFile(file) {
       );
 
       canvas.style.display = "block";
-      empty.style.display = "none";
+
+      if (empty) empty.style.display = "none";
 
       say("Your photo is on the canvas 🍒");
     };
 
-    image.src = reader.result;
+    newImage.onerror = () => say("Could not load this image.");
+
+    newImage.src = reader.result;
   };
 
   reader.readAsDataURL(file);
 }
 
-// TABS
+// ============================================
+// THEME NAVIGATION — FIXED
+// ============================================
 
-$$(".tab").forEach(b => {
-  b.onclick = () => {
-    $$(".tab").forEach(x =>
-      x.classList.toggle("active", x === b)
-    );
+function activateTab(tab) {
+  const panelName = tab.dataset.panel;
 
-    $$(".tool-panel").forEach(p =>
-      p.classList.toggle(
-        "active",
-        p.id === "panel-" + b.dataset.panel
-      )
+  if (!panelName) return;
+
+  $$(".tab").forEach(item => {
+    item.classList.toggle("active", item === tab);
+  });
+
+  $$(".tool-panel").forEach(panel => {
+    panel.classList.toggle(
+      "active",
+      panel.id === "panel-" + panelName
     );
-  };
+  });
+
+  const target = $("#panel-" + panelName);
+
+  if (target) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+}
+
+$$(".tab").forEach(tab => {
+  tab.addEventListener("click", e => {
+    e.preventDefault();
+    activateTab(tab);
+  });
 });
 
+// ============================================
 // STYLE SELECTION
+// ============================================
 
-$$(".choice").forEach(b => {
-  b.onclick = () => {
-    $$(".choice").forEach(x =>
-      x.classList.remove("selected")
-    );
+$$(".choice").forEach(button => {
+  button.onclick = () => {
+    $$(".choice").forEach(item => {
+      item.classList.remove("selected");
+    });
 
-    b.classList.add("selected");
-    selectedType = b.textContent.trim();
+    button.classList.add("selected");
+    selectedType = button.textContent.trim();
   };
 });
 
-$("#makeLook").onclick = () => {
+$("#makeLook")?.addEventListener("click", () => {
   if (!image) return say("Upload your photo first.");
 
   const prompt =
-    $("#stylePrompt").value.trim() ||
-    "A " + $("#aesthetic").value + " " +
-    selectedType.toLowerCase();
+    $("#stylePrompt")?.value.trim() ||
+    "A " + ($("#aesthetic")?.value || "cherry") +
+    " " + selectedType.toLowerCase();
 
-  say(
-    "Your styling brief is ready. Connect a virtual try-on AI engine to render: " +
-    prompt
-  );
-};
+  say("Styling brief ready: " + prompt);
+});
 
-// ======================================
-// ZOBÉ SIGNATURE SPIRAL STUDIO
-// ======================================
+// ============================================
+// SPIRAL CONTROLS
+// ============================================
 
-// Add the gap controls automatically if
-// they are not already present in your HTML.
+// Add gap controls if they don't exist already.
 
-if (!$("#spiralGapMode")) {
+if ($("#spiralApply") && !$("#spiralGapMode")) {
   const controls = document.createElement("div");
 
   controls.id = "spiralExtraControls";
 
   controls.innerHTML = `
     <div style="margin:15px 0">
-      <label for="spiralGapMode">
-        Spiral appearance
-      </label>
+      <label for="spiralGapMode">Spiral appearance</label>
 
       <select id="spiralGapMode"
         style="width:100%;padding:12px;border-radius:10px;margin-top:7px">
+
         <option value="transparent">
-          Transparent gaps — photo stays visible
+          Transparent gaps
         </option>
+
         <option value="solid">
-          Solid colour gaps — photo appears through spiral
+          Solid colour gaps
         </option>
+
       </select>
     </div>
 
     <div id="gapColorWrap" style="display:none;margin:12px 0">
-      <label for="gapColorPicker">
-        Gap colour
-      </label>
+
+      <label for="gapColorPicker">Gap colour</label>
 
       <input id="gapColorPicker"
         type="color"
         value="#f5dadd"
         style="width:100%;height:42px;margin-top:7px">
+
     </div>
   `;
 
@@ -186,26 +225,32 @@ if (!$("#spiralGapMode")) {
   );
 }
 
-$("#spiralRange").oninput = e => {
-  $("#spiralOut").value = e.target.value;
-};
+$("#spiralRange")?.addEventListener("input", e => {
+  if ($("#spiralOut")) {
+    $("#spiralOut").value = e.target.value;
+  }
+});
 
-$$("[data-color]").forEach(b => {
-  b.onclick = () => {
-    spiralColor = b.dataset.color;
+$$("[data-color]").forEach(button => {
+  button.onclick = () => {
+    spiralColor = button.dataset.color;
   };
 });
 
-$("#spiralGapMode").onchange = e => {
-  $("#gapColorWrap").style.display =
-    e.target.value === "solid" ? "block" : "none";
-};
+$("#spiralGapMode")?.addEventListener("change", e => {
+  if ($("#gapColorWrap")) {
+    $("#gapColorWrap").style.display =
+      e.target.value === "solid" ? "block" : "none";
+  }
+});
 
-$("#gapColorPicker").oninput = e => {
+$("#gapColorPicker")?.addEventListener("input", e => {
   gapColor = e.target.value;
-};
+});
 
-// Generate an actual continuous Archimedean spiral.
+// ============================================
+// ACTUAL CONTINUOUS SPIRAL GENERATOR
+// ============================================
 
 function createSpiralPath(width, height, strength) {
   const cx = width / 2;
@@ -217,6 +262,7 @@ function createSpiralPath(width, height, strength) {
   const b = spacing / (Math.PI * 2);
 
   const maxTheta = maxRadius / b;
+
   const path = new Path2D();
 
   for (let theta = 0; theta <= maxTheta; theta += 0.025) {
@@ -232,20 +278,18 @@ function createSpiralPath(width, height, strength) {
     }
   }
 
-  return {
-    path,
-    spacing,
-    maxRadius
-  };
+  return { path, spacing };
 }
 
+// ============================================
 // APPLY SPIRAL
+// ============================================
 
-$("#spiralApply").onclick = () => {
+$("#spiralApply")?.addEventListener("click", () => {
   if (!image) return say("Upload your photo first.");
 
-  const strength = +$("#spiralRange").value;
-  const mode = $("#spiralGapMode").value;
+  const strength = +($("#spiralRange")?.value || 50);
+  const mode = $("#spiralGapMode")?.value || "transparent";
 
   const result = createSpiralPath(
     canvas.width,
@@ -253,29 +297,21 @@ $("#spiralApply").onclick = () => {
     strength
   );
 
-  const spiralWidth = 1.5 + strength * 0.055;
-
   if (mode === "transparent") {
-
-    // Original image remains visible.
-    // A continuous coloured spiral is drawn over it.
 
     ctx.save();
 
     ctx.globalAlpha = 0.25 + strength * 0.0075;
     ctx.strokeStyle = spiralColor;
-    ctx.lineWidth = spiralWidth;
+    ctx.lineWidth = 1.5 + strength * 0.055;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
     ctx.stroke(result.path);
+
     ctx.restore();
 
   } else {
-
-    // Solid-colour gaps:
-    // The photo is revealed through the spiral.
-    // The spaces between the spiral turns are solid colour.
 
     const overlay = document.createElement("canvas");
 
@@ -284,10 +320,16 @@ $("#spiralApply").onclick = () => {
 
     const octx = overlay.getContext("2d");
 
+    // Fill the spaces with the chosen colour.
+
     octx.fillStyle = gapColor;
     octx.fillRect(0, 0, overlay.width, overlay.height);
 
+    // Cut out the spiral path to reveal the photo.
+
     octx.globalCompositeOperation = "destination-out";
+
+    octx.strokeStyle = "#000000";
     octx.lineWidth = Math.max(
       3,
       result.spacing * (0.48 + strength / 500)
@@ -295,44 +337,50 @@ $("#spiralApply").onclick = () => {
 
     octx.lineCap = "round";
     octx.lineJoin = "round";
-    octx.strokeStyle = "#000000";
 
     octx.stroke(result.path);
 
     octx.globalCompositeOperation = "source-over";
 
+    // Place the overlay over the original photo.
+
     ctx.drawImage(overlay, 0, 0);
   }
 
-  say("ZOBÉ spiral effect applied 🍒");
-};
-
-// ======================================
-// DOODLE STUDIO
-// ======================================
-
-$("#brushRange").oninput = e => {
-  brush = +e.target.value;
-  $("#brushOut").value = brush;
-};
-
-$$("[data-ink]").forEach(b => {
-  b.onclick = () => ink = b.dataset.ink;
+  say("ZOBÉ spiral applied 🍒");
 });
 
-$$(".stamp-grid button").forEach(b => {
-  b.onclick = () => {
-    activeStamp = b.textContent;
+// ============================================
+// DOODLE TOOLS
+// ============================================
+
+$("#brushRange")?.addEventListener("input", e => {
+  brush = +e.target.value;
+
+  if ($("#brushOut")) {
+    $("#brushOut").value = brush;
+  }
+});
+
+$$("[data-ink]").forEach(button => {
+  button.onclick = () => {
+    ink = button.dataset.ink;
+  };
+});
+
+$$(".stamp-grid button").forEach(button => {
+  button.onclick = () => {
+    activeStamp = button.textContent.trim();
     say("Stamp selected — tap your photo to place it.");
   };
 });
 
 function point(e) {
-  const r = canvas.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect();
 
   return {
-    x: (e.clientX - r.left) * canvas.width / r.width,
-    y: (e.clientY - r.top) * canvas.height / r.height
+    x: (e.clientX - rect.left) * canvas.width / rect.width,
+    y: (e.clientY - rect.top) * canvas.height / rect.height
   };
 }
 
@@ -345,10 +393,13 @@ canvas.addEventListener("pointerdown", e => {
 
   if (activeStamp) {
     ctx.save();
+
     ctx.font = `${Math.max(28, brush * 8)}px serif`;
     ctx.textAlign = "center";
     ctx.fillStyle = ink;
+
     ctx.fillText(activeStamp, p.x, p.y);
+
     ctx.restore();
 
     activeStamp = null;
@@ -373,26 +424,32 @@ canvas.addEventListener("pointermove", e => {
   ctx.strokeStyle = ink;
   ctx.lineWidth = brush;
   ctx.lineCap = "round";
+
   ctx.stroke();
 
   last = p;
 });
 
-canvas.addEventListener("pointerup", () => drawing = false);
-canvas.addEventListener("pointercancel", () => drawing = false);
+canvas.addEventListener("pointerup", () => {
+  drawing = false;
+});
 
-// ======================================
-// ABSTRACT FILTER
-// ======================================
+canvas.addEventListener("pointercancel", () => {
+  drawing = false;
+});
 
-$("#abstractApply").onclick = () => {
+// ============================================
+// ABSTRACT EFFECTS
+// ============================================
+
+$("#abstractApply")?.addEventListener("click", () => {
   if (!image) return say("Upload your photo first.");
 
-  const effect = $("#abstractEffect").value;
+  const effect = $("#abstractEffect")?.value || "none";
 
   if (effect === "none") {
     ctx.putImageData(baseData, 0, 0);
-    return;
+    return say("Original photo restored.");
   }
 
   const data = canvas.toDataURL();
@@ -403,27 +460,31 @@ $("#abstractApply").onclick = () => {
 
     ctx.save();
     ctx.filter = effect;
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    ctx.drawImage(
+      img, 0, 0, canvas.width, canvas.height
+    );
+
     ctx.restore();
 
-    say("Effect applied.");
+    say("Abstract effect applied.");
   };
 
   img.src = data;
-};
+});
 
-// ======================================
+// ============================================
 // PHOTO DIARY
-// ======================================
+// ============================================
 
-$("#addNote").onclick = () => {
+$("#addNote")?.addEventListener("click", () => {
   if (!image) return say("Upload your photo first.");
 
   const note =
-    $("#diaryText").value.trim() ||
+    $("#diaryText")?.value.trim() ||
     "little things lately ♡";
 
-  const mood = $("#diaryMood").value;
+  const mood = $("#diaryMood")?.value || "Cherry pink";
 
   ctx.save();
 
@@ -454,11 +515,11 @@ $("#addNote").onclick = () => {
   ctx.restore();
 
   say("Diary note added.");
-};
+});
 
-// ======================================
-// RESET AND CLEAR
-// ======================================
+// ============================================
+// RESET
+// ============================================
 
 function restoreOriginal() {
   if (!baseData) return;
@@ -466,28 +527,26 @@ function restoreOriginal() {
   ctx.putImageData(baseData, 0, 0);
 }
 
-$("#clearDoodles").onclick = () => {
-  if (!image) return;
+$("#clearDoodles")?.addEventListener("click", () => {
+  if (!image) return say("Upload your photo first.");
 
   restoreOriginal();
-  say("Canvas restored to your original photo.");
-};
+  say("Canvas restored to original photo.");
+});
 
-$("#resetBtn").onclick = () => {
-  if (!image) return;
+$("#resetBtn")?.addEventListener("click", () => {
+  if (!image) return say("Upload your photo first.");
 
   restoreOriginal();
   say("Back to your original photo.");
-};
+});
 
-// ======================================
+// ============================================
 // DOWNLOAD
-// ======================================
+// ============================================
 
-$("#downloadBtn").onclick = () => {
-  if (!image) {
-    return say("Upload a photo before downloading.");
-  }
+$("#downloadBtn")?.addEventListener("click", () => {
+  if (!image) return say("Upload a photo before downloading.");
 
   const a = document.createElement("a");
 
@@ -496,3 +555,12 @@ $("#downloadBtn").onclick = () => {
 
   a.click();
 
+  say("Your ZOBÉ edit is downloaded 🍒");
+});
+
+// ============================================
+// READY
+// ============================================
+
+console.log("ZOBÉ Creative Studio loaded successfully 🍒");
+      
